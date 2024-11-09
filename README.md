@@ -1,93 +1,73 @@
 # Coursework 2
 
-
+This is the repository with the stubs of the implementation for
+Coursework 2 in F28PL. In order to submit the coursework, you will
+need to *fork* this repository, creating your own, private version on
+GitLab, clone your fork onto your local machine, create your solution
+within your repository and push the solutions to your own fork of the
+project.
 
 ## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The first steps to get you to the point of being able to create your
+own solution are as follows:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+1. Fork the project. To do this, find the "Fork" button in the
+   top-right of the project's web-page, click it, and follow the
+   instructions. Remember to set your fork as private (the markers
+   should be added to your project automatically, so you do not need
+   to worry about their access).
 
-## Add your files
+2. Clone your fork to create an image of the repository on your local
+   machine, attached to your fork. To do this, you will need a working
+   `git` installation. (Note: if you're developing the coursework
+   under WSL, your working `git` installation should also be on
+   WSL. You should be able to get `git` working on your Linux
+   subsystem using something like `sudo apt-get install git`.)
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+3. Develop your coursework. At this point, you can start developing
+   your coursework. To avoid data loss, it is wise to periodically
+   *commit* your changes to your local repository, and *push* them to
+   your fork. (This will also allow you to work across multiple
+   machines if, for instance, you have both a laptop and desktop
+   computers.)
 
-```
-cd existing_repo
-git remote add origin https://gitlab-student.macs.hw.ac.uk/f28pl-2024/staff/coursework-2.git
-git branch -M main
-git push -uf origin main
-```
+4. Remember to push your the solution of the coursework problems to
+   your fork of the project *before the deadline*!
 
-## Integrate with your tools
+## Developing your project
 
-- [ ] [Set up project integrations](https://gitlab-student.macs.hw.ac.uk/f28pl-2024/staff/coursework-2/-/settings/integrations)
+Once you clone the repository, you may notice that there are quite a
+few files. Some of them are provided to make the development and
+testing process more streamlined, and you shouldn't need to worry
+about them too much. The most important part, the solution files, live
+in the `src` subdirectory of the project, and that is where you should
+keep them. The source files are called `question1.ml`, `question2.ml`,
+`question3.py`, and `question4.py` respectively, and provide templates
+for the solution of each question. The files are self-contained, so
+you should be able to work on the solutions using an editor and an
+evaluator, as usual. Make sure to provide both the implementation and
+explanations that detail how your code should work, and why you
+designed it the way you did, as well as answers to questions that do
+not require coding.
 
-## Collaborate with your team
+The `.mli` files present in the `src` subdirectory are there to ensure
+that the types of your definitions match the specification when you
+compile the project. You should not modify these under any
+circumstances.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+The project is equipped with automated compilation and testing
+features. You don't need to worry about these too much; if you want to
+use them, running `dune build` in the top-level directory of the
+project will compile the project, and `dune runtest` will run your
+tests. A couple of unit tests have been provided for Question 1 in
+this coursework. If you would like to add tests of your own, you can
+do so by defining `QCheck` tests in the `test/testCw2.ml` file, and
+adding those to the list of tests for the appropriate question. In
+case of difficulties, ask one of us for help! Running `dune build` on
+the freshly forked version of the project, you might see a bunch of
+warnings: these would signal that parameters of the functions that you
+are to define are not used --- and thus should start to go away as you
+implement your solutions. Pushing the project to your fork will
+automatically compile it and run the tests, but of course you can also
+do this locally on your machine.
