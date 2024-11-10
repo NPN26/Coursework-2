@@ -49,6 +49,15 @@ let rec customFilter seen acc lst =
             customFilter (x :: seen) (hd :: acc) tl
       | [] -> customFilter seen acc tl end;;
 
+let rec filter f lst =
+  match lst with
+  | [] -> []
+  | hd :: tl ->
+      if f hd then
+        hd :: filter f tl
+      else
+        filter f tl;;
+
 let rec isSeqOkay (cpos: pos) (lpos : pos list) (m: move list) : bool =
   match m with
   | [] -> true
@@ -92,7 +101,7 @@ let rec genSeq (cpos: pos) (lpos : pos list) (cm : move list) (tm: move list lis
 (* a (4 marks) *)
 
 (* isValidSeq : pos -> pos list -> move list -> bool *)
-let rec isValidSeq (cpos: pos) (lpos : pos list) (m: move list) : bool =
+let isValidSeq (cpos: pos) (lpos : pos list) (m: move list) : bool =
   let seqList = genSeq cpos lpos [] [] in
     if seqList = [] then true else
       customFilter [] [] seqList = [m];;
@@ -101,4 +110,4 @@ let rec isValidSeq (cpos: pos) (lpos : pos list) (m: move list) : bool =
 (* b (6 marks) *)
 
 (* allMoves : pos -> pos list -> move list list *)
-let allMoves p ps = genSeq p ps [] [];;
+let allMoves p ps = filter (isValidSeq p ps) (genSeq p ps [] []);;
