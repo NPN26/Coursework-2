@@ -57,7 +57,7 @@ let rec isSeqOkay (cpos: pos) (lpos : pos list) (m: move list) : bool =
       if eitherAll npos lpos then 
         let nlpos = delete npos lpos in
           let nnpos = nextPos npos h in
-            isSeqOkay nnpos nlpos t
+            if eitherAll nnpos lpos then false else isSeqOkay nnpos nlpos t
       else false;;
 
 let rec insert pos lst = 
@@ -94,7 +94,8 @@ let rec genSeq (cpos: pos) (lpos : pos list) (cm : move list) (tm: move list lis
 (* isValidSeq : pos -> pos list -> move list -> bool *)
 let rec isValidSeq (cpos: pos) (lpos : pos list) (m: move list) : bool =
   let seqList = genSeq cpos lpos [] [] in
-    customFilter [] [] seqList = [m];;
+    if seqList = [] then true else
+      customFilter [] [] seqList = [m];;
 
 (*---------------------------------------------------------------------------------------*)
 (* b (6 marks) *)
