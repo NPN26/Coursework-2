@@ -60,24 +60,33 @@ let rec isSeqOkay (cpos: pos) (lpos : pos list) (m: move list) : bool =
             isSeqOkay nnpos nlpos t
       else false;;
 
+let rec insert pos lst = 
+  match lst with
+    | [] -> [pos]
+    | a::l -> a::(insert pos l);;
+
 let rec genSeq (cpos: pos) (lpos : pos list) (cm : move list) (tm: move list list) : move list list =
+  if isSeqOkay cpos lpos (append cm [NE]) && isSeqOkay cpos lpos (append cm [SE]) && isSeqOkay cpos lpos (append cm [NW]) && isSeqOkay cpos lpos (append cm [SW]) then
+    tm
+  else
   let tm = if isSeqOkay cpos lpos (append cm [NE]) then
               let ncm = append cm [NE] in
-                genSeq (nextPos cpos NE) (delete (nextPos cpos NE) lpos) ncm (ncm::tm)
+                genSeq cpos (insert cpos lpos) ncm (ncm::tm)
            else tm in
   let tm = if isSeqOkay cpos lpos (append cm [NW]) then
               let ncm = append cm [NW] in
-                genSeq (nextPos cpos NW) (delete (nextPos cpos NW) lpos) ncm (ncm::tm)
+                genSeq cpos (insert cpos lpos) ncm (ncm::tm)
            else tm in
   let tm = if isSeqOkay cpos lpos (append cm [SE]) then
               let ncm = append cm [SE] in
-                genSeq (nextPos cpos SE) (delete (nextPos cpos SE) lpos) ncm (ncm::tm)
+                genSeq cpos (insert cpos lpos) ncm (ncm::tm)
            else tm in
   let tm = if isSeqOkay cpos lpos (append cm [SW]) then
               let ncm = append cm [SW] in
-                genSeq (nextPos cpos SW) (delete (nextPos cpos SW) lpos) ncm (ncm::tm)
+                genSeq cpos (insert cpos lpos) ncm (ncm::tm)
            else tm in
   tm;;
+
 
 (*---------------------------------------------------------------------------------------*)
 (* a (4 marks) *)
@@ -86,15 +95,6 @@ let rec genSeq (cpos: pos) (lpos : pos list) (cm : move list) (tm: move list lis
 let rec isValidSeq (cpos: pos) (lpos : pos list) (m: move list) : bool =
   let seqList = genSeq cpos lpos [] [] in
     customFilter [] [] seqList = [m];;
-    
-
-(*---------------------------------------------------------------------------------------*)
-(* Helper Functions *)
-
-let rec insert pos lst = 
-  match lst with
-    | [] -> [pos]
-    | a::l -> a::(insert pos l);;
 
 (*---------------------------------------------------------------------------------------*)
 (* b (6 marks) *)
