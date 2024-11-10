@@ -5,6 +5,11 @@ type move = NE | NW | SE | SW
 
 (*---------------------------------------------------------------------------------------*)
 (* Helper Functions *)
+let rec append lst1 lst2 = 
+  match lst1 with
+    | [] -> lst2
+    | h::t -> h::(append t lst2);;
+
 let rec eitherAll pos lst = 
   match lst with
     | [] -> false
@@ -22,11 +27,29 @@ let nextPos (cpos: pos) (m: move) : pos =
   | SE -> let (x,y) = cpos in (x+1,y-1)
   | SW -> let (x,y) = cpos in (x-1,y-1);;
 
-(*---------------------------------------------------------------------------------------*)
-(* a (4 marks) *)
+let rec reverse l1 l2 =
+  match l1 with
+    [] -> l2
+  | a :: l -> reverse l (a :: l2);;
 
-(* isValidSeq : pos -> pos list -> move list -> bool *)
-let rec isValidSeq (cpos: pos) (lpos : pos list) (m: move list) : bool =
+let rec mem x lst =
+  match lst with
+  | [] -> false
+  | a::l -> a=x || mem x l;;
+
+let rec customFilter seen acc lst =
+  match lst with
+  | [] -> reverse acc []
+  | hd :: tl ->
+      begin match hd with
+      | x :: _ ->
+          if mem x seen then
+            customFilter seen acc tl
+          else
+            customFilter (x :: seen) (hd :: acc) tl
+      | [] -> customFilter seen acc tl end;;
+
+let rec isSeqOkay (cpos: pos) (lpos : pos list) (m: move list) : bool =
   match m with
   | [] -> true
   | h::t -> 
@@ -34,45 +57,47 @@ let rec isValidSeq (cpos: pos) (lpos : pos list) (m: move list) : bool =
       if eitherAll npos lpos then 
         let nlpos = delete npos lpos in
           let nnpos = nextPos npos h in
-            isValidSeq nnpos nlpos t
+            isSeqOkay nnpos nlpos t
       else false;;
+
+let rec genSeq (cpos: pos) (lpos : pos list) (cm : move list) (tm: move list list) : move list list =
+  let tm = if isSeqOkay cpos lpos (append cm [NE]) then
+              let ncm = append cm [NE] in
+                genSeq (nextPos cpos NE) (delete (nextPos cpos NE) lpos) ncm (ncm::tm)
+           else tm in
+  let tm = if isSeqOkay cpos lpos (append cm [NW]) then
+              let ncm = append cm [NW] in
+                genSeq (nextPos cpos NW) (delete (nextPos cpos NW) lpos) ncm (ncm::tm)
+           else tm in
+  let tm = if isSeqOkay cpos lpos (append cm [SE]) then
+              let ncm = append cm [SE] in
+                genSeq (nextPos cpos SE) (delete (nextPos cpos SE) lpos) ncm (ncm::tm)
+           else tm in
+  let tm = if isSeqOkay cpos lpos (append cm [SW]) then
+              let ncm = append cm [SW] in
+                genSeq (nextPos cpos SW) (delete (nextPos cpos SW) lpos) ncm (ncm::tm)
+           else tm in
+  tm;;
+
+(*---------------------------------------------------------------------------------------*)
+(* a (4 marks) *)
+
+(* isValidSeq : pos -> pos list -> move list -> bool *)
+let rec isValidSeq (cpos: pos) (lpos : pos list) (m: move list) : bool =
+  let seqList = genSeq cpos lpos [] [] in
+    customFilter [] [] seqList = [m];;
+    
 
 (*---------------------------------------------------------------------------------------*)
 (* Helper Functions *)
-let rec append lst1 lst2 = 
-  match lst1 with
-    | [] -> lst2
-    | h::t -> h::(append t lst2);;
 
 let rec insert pos lst = 
   match lst with
     | [] -> [pos]
     | a::l -> a::(insert pos l);;
 
-let rec addMoves (cpos: pos) (lpos : pos list) (cm : move list) (tm: move list list) : move list list =
-  if isValidSeq cpos lpos (append cm [NE]) && isValidSeq cpos lpos (append cm [SE]) && isValidSeq cpos lpos (append cm [NW]) && isValidSeq cpos lpos (append cm [SW]) then
-    tm
-  else
-  let tm = if isValidSeq cpos lpos (append cm [NE]) then
-              let ncm = append cm [NE] in
-                addMoves cpos (insert cpos lpos) ncm (ncm::tm)
-           else tm in
-  let tm = if isValidSeq cpos lpos (append cm [NW]) then
-              let ncm = append cm [NW] in
-                addMoves cpos (insert cpos lpos) ncm (ncm::tm)
-           else tm in
-  let tm = if isValidSeq cpos lpos (append cm [SE]) then
-              let ncm = append cm [SE] in
-                addMoves cpos (insert cpos lpos) ncm (ncm::tm)
-           else tm in
-  let tm = if isValidSeq cpos lpos (append cm [SW]) then
-              let ncm = append cm [SW] in
-                addMoves cpos (insert cpos lpos) ncm (ncm::tm)
-           else tm in
-  tm;;
-
 (*---------------------------------------------------------------------------------------*)
 (* b (6 marks) *)
 
 (* allMoves : pos -> pos list -> move list list *)
-let allMoves p ps = addMoves p ps [] [];;
+let allMoves p ps = genSeq p ps [] [];;
