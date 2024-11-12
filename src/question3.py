@@ -5,18 +5,36 @@ class RoseTree:
 # a. (5 marks)
 
     def __init__(self, tree):
-        pass
+        self.value = tree[0]
+        self.children = [RoseTree(child) for child in tree[1]]
 
     def __getitem__(self, xs):
-        pass
+        node = self
+        try:
+            for index in xs:
+                node = node.children[index]
+            return node.value
+        except IndexError:
+            raise IndexError("index out of bounds")
 
 # b. (5 marks)
 
     def __iter__(self):
-        pass
+        self.stack = [(self, 0)]
+        return self
 
     def __next__(self):
-        pass
+        while self.stack:
+            node, child_index = self.stack[-1]
+            if child_index == 0:
+                self.stack[-1] = (node, 1)
+                return node.value
+            elif child_index <= len(node.children):
+                self.stack[-1] = (node, child_index + 1)
+                self.stack.append((node.children[child_index - 1], 0))
+            else:
+                self.stack.pop()
+        raise StopIteration
 
 rt = ('a', [ ('b', [])
            , ('c', [ ('d', [])
