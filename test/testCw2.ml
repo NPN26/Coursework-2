@@ -45,7 +45,7 @@ let testValid7 =
 let testValid8 =
     Test.make ~count:1
               ~name:"isValidSeq Test 8"
-              unit (fun _ -> Q1.isValidSeq (3,4) [(4,5);(4,7);(6,5);(5,2)] [NE;SW] = true)
+              unit (fun _ -> Q1.isValidSeq (3,4) [(4,5);(4,7);(6,5);(5,2)] [NE;NW] = true)
 
 let testValid9 =
     Test.make ~count:1
