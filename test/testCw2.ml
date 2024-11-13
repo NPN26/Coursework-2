@@ -73,8 +73,8 @@ let testAllMoves3 =
 let testAllMoves4 =
     Test.make ~count:1
               ~name:"allMoves: Figure 4"
-              unit (fun _ -> Q1.allMoves (3,4) [(4,5);(4,7);(6,5);(5,2)] = [[NE;SE];[NE;SW]]
-                          || Q1.allMoves (3,4) [(4,5);(4,7);(6,5);(5,2)] = [[NE;SW];[NE;SE]])
+              unit (fun _ -> Q1.allMoves (3,4) [(4,5);(4,7);(6,5);(5,2)] = [[NE;SE];[NE;NW]]
+                          || Q1.allMoves (3,4) [(4,5);(4,7);(6,5);(5,2)] = [[NE;NW];[NE;SE]])
 
 let n1 = QCheck_runner.run_tests ~out:stdout
            [ testValid1
