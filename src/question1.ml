@@ -37,17 +37,36 @@ let rec mem x lst =
   | [] -> false
   | a::l -> a=x || mem x l;;
 
-let rec customFilter seen acc lst =
+let rec insert pos lst = 
   match lst with
-  | [] -> reverse acc []
-  | hd :: tl ->
-      begin match hd with
-      | x :: _ ->
-          if mem x seen then
-            customFilter seen acc tl
-          else
-            customFilter (x :: seen) (hd :: acc) tl
-      | [] -> customFilter seen acc tl end;;
+    | [] -> [pos]
+    | a::l -> a::(insert pos l);;
+
+(* function that checks if one list has the same prefix elements in order with another list *)
+let rec hasSamePrefix lst1 lst2 =
+  match lst1, lst2 with
+  | _, [] -> true
+  | [], _ -> false
+  | h1::t1, h2::t2 -> h1 = h2 && hasSamePrefix t1 t2
+
+let rec customFilter (move: move list) (lst: move list list) (filterdlst : move list list) (isfiltered:bool): (move list list*bool) =
+  match lst with
+  | [] -> (filterdlst,isfiltered)
+  | hd::tl -> 
+    if move = hd then let newLst = insert hd filterdlst in customFilter move tl newLst isfiltered else
+    if hasSamePrefix move hd then customFilter move tl filterdlst true else let newLst = insert hd filterdlst in customFilter move tl newLst isfiltered;;
+
+let rec checkPrefixes (slst: move list list) (flst: move list list) : move list list =
+  match slst with
+  | [] -> flst
+  | hd::tl -> 
+    let (lst,isfil) = customFilter hd slst [] false in 
+      if isfil then checkPrefixes lst lst else checkPrefixes tl (append [hd] flst);;
+
+let rec contains move lst =
+  match lst with
+  | [] -> false
+  | hd::tl -> if move = hd then true else contains move tl;;
 
 let rec filter f lst =
   match lst with
@@ -68,11 +87,6 @@ let rec isSeqOkay (cpos: pos) (lpos : pos list) (m: move list) : bool =
           let nnpos = nextPos npos h in
             if eitherAll nnpos lpos then false else isSeqOkay nnpos nlpos t
       else false;;
-
-let rec insert pos lst = 
-  match lst with
-    | [] -> [pos]
-    | a::l -> a::(insert pos l);;
 
 let rec genSeq (cpos: pos) (lpos : pos list) (cm : move list) (tm: move list list) : move list list =
   if isSeqOkay cpos lpos (append cm [NE]) && isSeqOkay cpos lpos (append cm [SE]) && isSeqOkay cpos lpos (append cm [NW]) && isSeqOkay cpos lpos (append cm [SW]) then
@@ -104,7 +118,8 @@ let rec genSeq (cpos: pos) (lpos : pos list) (cm : move list) (tm: move list lis
 let isValidSeq (cpos: pos) (lpos : pos list) (m: move list) : bool =
   let seqList = genSeq cpos lpos [] [] in
     if seqList = [] then true else
-      customFilter [] [] seqList = [m];;
+      let filteredList = checkPrefixes seqList [] in
+        contains m filteredList;;
 
 (*---------------------------------------------------------------------------------------*)
 (* b (6 marks) *)
