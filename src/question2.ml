@@ -98,7 +98,7 @@ let rec isAlwaysTrue (exp:bexp) : bool =
 let rec assocCheck x env =
   match env with
   | [] -> false
-  | (a, b) :: l -> if a = x then true else assocCheck x l;;
+  | (a, _) :: l -> if a = x then true else assocCheck x l;;
 
 
 (* simplify : bexp -> env -> bexp *)
