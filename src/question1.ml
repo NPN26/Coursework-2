@@ -51,24 +51,59 @@ let rec isValidSeq (p:pos) (ps: pos list) (ms: move list):bool =
   2. after ms is empty, check for opponents piece in adjcent squares and return false if found
 *)
 
-let rec genValidMoves (p:pos) (ps:pos list) lst=
+let rec append lst1 lst2 = 
+  match lst1 with
+  | [] -> lst2
+  | h::t -> h::(append t lst2)
+
+let rec filterMap f lst =
   match lst with
   | [] -> []
-  | h::t -> if isValidMove p ps h then h::genValidMoves p ps t else genValidMoves p ps t;;
+  | h::t ->
+      match f h with
+      | Some x -> x::(filterMap f t)
+      | None -> filterMap f t
 
-let rec genMovesList (p:pos) (ps:pos list) lst=
+let rec fold f acc lst =
+  match lst with
+  | [] -> acc
+  | h::t -> fold f (f acc h) t
+
+let rec length lst =
+  match lst with
+  | [] -> 0
+  | _::t -> 1 + length t
+
+let rec filter f lst =
   match lst with
   | [] -> []
-  | h::t -> 
-    let possibleMove = genValidMoves p ps h in 
-    if possibleMove = [] then genMovesList p ps t else possibleMove::genMovesList p ps t;;
+  | h::t -> if f h then h::(filter f t) else filter f t
 
-(* b (6 marks) *)
-(* allMoves : pos -> pos list -> move list list *)
-let allMoves p ps =
-(* Logic:
-  1. Generate a list of valid moves from a position
-  2. Generate a list of validSeq for all possible moves
-  3. Filter out invalid moves
-Generates a list of valisSeq for all possible moves from a position
-*)
+let tryMove pos ps move =
+  if isValidMove pos ps move then
+    let nextPos = movePos pos move in
+    let landPos = movePos nextPos move in
+    Some (move, landPos, remove nextPos ps)
+  else None
+
+let findMoves pos ps =
+  let moves = [NE; NW; SE; SW] in
+  filterMap (fun m -> tryMove pos ps m) moves
+
+let rec extendSequence pos ps seq =
+  let possibleMoves = findMoves pos ps in
+  match possibleMoves with
+  | [] -> if seq = [] then [] else [seq]
+  | moves ->
+      fold (fun acc (move, newPos, newPs) ->
+        let newSeq = append seq [move] in
+        append acc (extendSequence newPos newPs newSeq)
+      ) [] moves
+
+let allMoves (p:pos) (ps:pos list) : move list list =
+  let sequences = extendSequence p ps [] in
+  match sequences with
+  | [] -> []
+  | seqs ->
+      let maxLen = fold (fun acc seq -> max acc (length seq)) 0 seqs in
+      filter (fun seq -> length seq = maxLen) seqs

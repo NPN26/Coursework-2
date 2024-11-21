@@ -84,7 +84,7 @@ let rec allEnvs (vars:string list) : env list =
 (* e (2 marks) *)
 
 (* isAlwaysTrue : bexp -> bool *)
-let rec isAlwaysTrue (exp:bexp) : bool =
+let isAlwaysTrue (exp:bexp) : bool =
   let vars = varsOf exp in
   let envs = allEnvs vars in
   let rec check envs =
