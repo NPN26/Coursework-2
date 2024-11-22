@@ -100,6 +100,9 @@ let rec extendSequence pos ps seq =
         append acc (extendSequence newPos newPs newSeq)
       ) [] moves
 
+(* b (6 marks) *)
+
+(* allMoves : pos -> pos list -> move list list *)
 let allMoves (p:pos) (ps:pos list) : move list list =
   let sequences = extendSequence p ps [] in
   match sequences with
