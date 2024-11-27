@@ -103,13 +103,13 @@ if __name__ == '__main__':
     example = RoseTree(rt)
 
     print("Part a:")
-    print(example[[]])
-    print(example[[0]])
-    print(example[[1]])
-    print(example[[1,2]])
+    print(example[[]]) # 'a'
+    print(example[[0]]) # 'b'
+    print(example[[1]]) # 'c'
+    print(example[[1,2]]) # 'f'
 
     print("\nPart b:")
-    print([ x for x in example ])
+    print([ x for x in example ]) # ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
 
     print("\nAdditional Test Cases:")
     
