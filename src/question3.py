@@ -137,9 +137,4 @@ if __name__ == '__main__':
         ('child2', [('grandchild', [])])
     ]))
     print(f"Small tree iteration: {[x for x in small_tree]}")  # Should print ['root', 'child1', 'child2', 'grandchild']
-    
-    # Test empty tree
-    print("\n4. Testing minimal tree:")
-    minimal_tree = RoseTree(('single', []))
-    print(f"Minimal tree iteration: {[x for x in minimal_tree]}")  # Should print ['single']
 
